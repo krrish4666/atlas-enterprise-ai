@@ -98,6 +98,22 @@ def test_hnsw_cosine_index_exists() -> None:
     assert hnsw_index.dialect_options["postgresql"]["ops"]["embedding"] == "vector_cosine_ops"
 
 
+def test_search_vector_column_and_gin_index_exist() -> None:
+    """document_chunks must define generated search_vector tsvector column and GIN index."""
+    table = Base.metadata.tables["document_chunks"]
+    assert "search_vector" in table.columns
+    col = table.columns["search_vector"]
+    assert col.computed is not None
+    assert col.computed.persisted is True
+
+    gin_index = next(
+        (idx for idx in table.indexes if idx.name == "idx_document_chunks_search_vector_gin"),
+        None,
+    )
+    assert gin_index is not None, "Missing idx_document_chunks_search_vector_gin index"
+    assert gin_index.dialect_options["postgresql"]["using"] == "gin"
+
+
 def test_indexes_on_chat_and_audit() -> None:
     """Verify lookup indexes for chat messages, hitl, and audit logs."""
     chat_table = Base.metadata.tables["chat_messages"]

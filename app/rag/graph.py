@@ -165,6 +165,7 @@ async def retrieve_node(state: RAGState, config: RunnableConfig | None = None) -
             db=db,
             query_vector=query_vector,
             top_k=settings.retrieval_top_k,
+            query_text=query,
         )
         return [
             {
@@ -176,6 +177,9 @@ async def retrieve_node(state: RAGState, config: RunnableConfig | None = None) -
                 "metadata": c.metadata,
                 "score": c.score,
                 "snippet": c.snippet,
+                "rrf_score": getattr(c, "rrf_score", None),
+                "dense_rank": getattr(c, "dense_rank", None),
+                "fts_rank": getattr(c, "fts_rank", None),
             }
             for c in chunks
         ]

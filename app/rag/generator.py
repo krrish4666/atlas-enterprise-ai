@@ -35,8 +35,8 @@ FALLBACK_NO_DOCS = (
 def format_retrieved_context(chunks: list[dict[str, Any]]) -> str:
     """Format a list of retrieved chunks into numbered context blocks for the LLM.
 
-    Capped at top 3 chunks and max 450 characters per chunk to stay well within
-    Gemini Free Tier token and deadline constraints.
+    Capped at top 3 chunks and settings.max_chunk_chars (default 800, matching
+    chunker.py) so full retrieved chunks reach Gemini without mid-sentence truncation.
     """
     if not chunks:
         return "No relevant documents found."

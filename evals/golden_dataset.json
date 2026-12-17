@@ -1,0 +1,500 @@
+[
+  {
+    "id": "sem-01",
+    "category": "semantic",
+    "is_answerable": true,
+    "query": "Who founded CAM Industrial Services and in what year was it established?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["2005", "Fernaandes"],
+        "expected_terms_any": ["founded", "sanitation"]
+      }
+    ],
+    "expected_answer_points": ["2005", "Dr. Caitanno Jose Fernaandes"]
+  },
+  {
+    "id": "sem-02",
+    "category": "semantic",
+    "is_answerable": true,
+    "query": "How are internal job openings communicated to current staff before looking externally?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["Internal Mail System", "Notice Boards"],
+        "expected_terms_any": ["INTERNAL RECRUITMENTS", "Eligible employees"]
+      }
+    ],
+    "expected_answer_points": ["Internal Mail System", "Office Notice Boards"]
+  },
+  {
+    "id": "sem-03",
+    "category": "semantic",
+    "is_answerable": true,
+    "query": "Which documents must a new employee bring for verification when joining the company?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["Letter of Intent", "Medical Report"],
+        "expected_terms_any": ["Resume", "Educational certificates"]
+      }
+    ],
+    "expected_answer_points": ["Letter of Intent", "Resume", "Educational certificates", "Medical Report"]
+  },
+  {
+    "id": "sem-04",
+    "category": "semantic",
+    "is_answerable": true,
+    "query": "What is the standard retirement age for employees at CAM?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["retirement age", "60 years"],
+        "expected_terms_any": ["closing hours", "Retirement Policy"]
+      }
+    ],
+    "expected_answer_points": ["60 years"]
+  },
+  {
+    "id": "sem-05",
+    "category": "semantic",
+    "is_answerable": true,
+    "query": "How are student interns approved and set up with workspaces during onboarding?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["intern", "facilities department"],
+        "expected_terms_any": ["department head approval", "workstation"]
+      }
+    ],
+    "expected_answer_points": ["department head", "HR", "facilities department", "workstation"]
+  },
+  {
+    "id": "sem-06",
+    "category": "semantic",
+    "is_answerable": true,
+    "query": "What should an employee do if they lose their permanent company identity card?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["loses/misplaces", "Administration/HR"],
+        "expected_terms_any": ["Personal Identity Card", "Actual cost"]
+      }
+    ],
+    "expected_answer_points": ["Administration/HR", "new card", "cost"]
+  },
+  {
+    "id": "sem-07",
+    "category": "semantic",
+    "is_answerable": true,
+    "query": "How many days in advance must employees request regular leave or long leave?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["seven days prior", "15 days prior"],
+        "expected_terms_any": ["long period", "HOD/Reporting Manager"]
+      }
+    ],
+    "expected_answer_points": ["seven days", "15 days"]
+  },
+  {
+    "id": "sem-08",
+    "category": "semantic",
+    "is_answerable": true,
+    "query": "Does CAM Industrial Services offer paid paternity leave to employees?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["Paternity Leave", "unpaid leaves"],
+        "expected_terms_any": ["No paid paternity"]
+      }
+    ],
+    "expected_answer_points": ["No paid paternity", "unpaid"]
+  },
+  {
+    "id": "sem-09",
+    "category": "semantic",
+    "is_answerable": true,
+    "query": "Where should an employee submit a serious formal workplace grievance?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["formal complaint", "email"],
+        "expected_terms_any": ["Grievance Redressal Committee", "GRC"]
+      }
+    ],
+    "expected_answer_points": ["email", "Grievance Redressal Committee", "GRC"]
+  },
+  {
+    "id": "sem-10",
+    "category": "semantic",
+    "is_answerable": true,
+    "query": "What disciplinary penalties can apply under the grievance policy?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["Stoppage of annual increment", "Demotion"],
+        "expected_terms_any": ["Dismissal", "Discharge"]
+      }
+    ],
+    "expected_answer_points": ["annual increment", "Demotion", "Dismissal"]
+  },
+  {
+    "id": "sem-11",
+    "category": "semantic",
+    "is_answerable": true,
+    "query": "When are annual performance appraisals conducted and do they guarantee a pay raise?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["March", "automatic salary increase"],
+        "expected_terms_any": ["four weeks", "Reporting Managers"]
+      }
+    ],
+    "expected_answer_points": ["March", "four weeks", "does not always result in an automatic salary increase"]
+  },
+  {
+    "id": "sem-12",
+    "category": "semantic",
+    "is_answerable": true,
+    "query": "Who must approve an out-of-cycle salary increase?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["Out-of-cycle salary increases", "Managing Director"],
+        "expected_terms_any": ["department manager", "HR department"]
+      }
+    ],
+    "expected_answer_points": ["department manager", "HR", "Managing Director"]
+  },
+  {
+    "id": "sem-13",
+    "category": "semantic",
+    "is_answerable": true,
+    "query": "What clothing items are considered unacceptable workplace attire under the dress code?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["unacceptable attire", "shorts"],
+        "expected_terms_any": ["Sport wear", "Skirts"]
+      }
+    ],
+    "expected_answer_points": ["shorts", "Sport wear", "Skirts"]
+  },
+  {
+    "id": "sem-14",
+    "category": "semantic",
+    "is_answerable": true,
+    "query": "How soon can an employee reapply if their study leave sponsorship request is rejected?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["study leave is rejected", "12 months"],
+        "expected_terms_any": ["re-apply", "Management"]
+      }
+    ],
+    "expected_answer_points": ["12 months"]
+  },
+  {
+    "id": "lex-01",
+    "category": "lexical_numeric",
+    "is_answerable": true,
+    "query": "What does GRC stand for and which members compose the GRC?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["GRC", "HR representative", "HODs"],
+        "expected_terms_any": ["Grievance Redressal Committee"]
+      }
+    ],
+    "expected_answer_points": ["Grievance Redressal Committee", "HR representative", "HODs"]
+  },
+  {
+    "id": "lex-02",
+    "category": "lexical_numeric",
+    "is_answerable": true,
+    "query": "By which day of the month must trainees submit their Training Dairy monthly report to HR?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["Training Dairy", "10th"],
+        "expected_terms_any": ["monthly report", "HR"]
+      }
+    ],
+    "expected_answer_points": ["10th", "Training Dairy", "HR"]
+  },
+  {
+    "id": "lex-03",
+    "category": "lexical_numeric",
+    "is_answerable": true,
+    "query": "How many days before confirmation is the Probation Evaluation Form sent to HODs and returned to HR?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["Probation Evaluation Form", "15 DAYS BEFORE", "7 DAYS BEFORE"],
+        "expected_terms_any": ["confirmation", "Head of Departments"]
+      }
+    ],
+    "expected_answer_points": ["15 days", "7 days"]
+  },
+  {
+    "id": "lex-04",
+    "category": "lexical_numeric",
+    "is_answerable": true,
+    "query": "How long is the Graduate Trainee (GT) and Management Trainee (MT) training period?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["GT", "MT", "ONE YEAR"],
+        "expected_terms_any": ["training period", "absorption"]
+      }
+    ],
+    "expected_answer_points": ["ONE YEAR"]
+  },
+  {
+    "id": "lex-05",
+    "category": "lexical_numeric",
+    "is_answerable": true,
+    "query": "What are the local conveyance mileage rates in INR for personal four-wheelers and two-wheelers?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["Rs. 7", "Rs. 3", "per km"],
+        "expected_terms_any": ["Four/Two-Wheeler", "Personal Vehicle"]
+      }
+    ],
+    "expected_answer_points": ["Rs. 7", "Rs. 3", "per km"]
+  },
+  {
+    "id": "lex-06",
+    "category": "lexical_numeric",
+    "is_answerable": true,
+    "query": "What are the event-day refreshment allowances for unskilled staff versus skilled staff?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["240", "250", "refreshme"],
+        "expected_terms_any": ["unskilled", "skilled"]
+      }
+    ],
+    "expected_answer_points": ["240", "250"]
+  },
+  {
+    "id": "lex-07",
+    "category": "lexical_numeric",
+    "is_answerable": true,
+    "query": "How many working days are required to earn 1 day of EL, SL, and CL?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["24 working days", "40 working days", "60 working days"],
+        "expected_terms_any": ["EL", "SL", "CL"]
+      }
+    ],
+    "expected_answer_points": ["24", "40", "60"]
+  },
+  {
+    "id": "lex-08",
+    "category": "lexical_numeric",
+    "is_answerable": true,
+    "query": "Within how many days of joining is a Permanent ID-Card issued to an employee?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["Permanent ID-Card", "7-10days"],
+        "expected_terms_any": ["joining", "ID-Card"]
+      }
+    ],
+    "expected_answer_points": ["7-10", "days"]
+  },
+  {
+    "id": "lex-09",
+    "category": "lexical_numeric",
+    "is_answerable": true,
+    "query": "Which statutory acts govern Maternity Leave and what is the maximum extension for pregnancy illness?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["Maternity Benefit Act 1961", "ESI Act", "25 weeks"],
+        "expected_terms_any": ["Maternity Leave"]
+      }
+    ],
+    "expected_answer_points": ["Maternity Benefit Act 1961", "ESI Act", "25 weeks"]
+  },
+  {
+    "id": "lex-10",
+    "category": "lexical_numeric",
+    "is_answerable": true,
+    "query": "How many full-time course sponsorships can be active at CAM at one time?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["not exceed one at a time", "two of the executives"],
+        "expected_terms_any": ["SPONSORSHIP", "study leave"]
+      }
+    ],
+    "expected_answer_points": ["one at a time", "two"]
+  },
+  {
+    "id": "multi-01",
+    "category": "multi_evidence",
+    "is_answerable": true,
+    "query": "What are the annual leave entitlements and how much Earned Leave can be accumulated before un-availed leave lapses?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["15 days", "09 days", "06 days"],
+        "expected_terms_any": ["Privilege Leave", "Casual Leave"]
+      },
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["45 days", "lapsed"],
+        "expected_terms_any": ["accumulated", "Casual Leave and Sick Leave"]
+      }
+    ],
+    "expected_answer_points": ["15", "09", "06", "45 days", "lapsed"]
+  },
+  {
+    "id": "multi-02",
+    "category": "multi_evidence",
+    "is_answerable": true,
+    "query": "Who approves employee transfers, what form is mandatory, and can transfers happen due to demobilization?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["TRANSFER POLICY", "MD"],
+        "expected_terms_any": ["HOD", "HR"]
+      },
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["Transfer Requisition Letter", "demobilization"],
+        "expected_terms_any": ["mutual agreement"]
+      }
+    ],
+    "expected_answer_points": ["HOD", "HR", "MD", "Transfer Requisition Letter", "demobilization"]
+  },
+  {
+    "id": "multi-03",
+    "category": "multi_evidence",
+    "is_answerable": true,
+    "query": "How long can probation be extended, how many times, and what notice period applies if not confirmed?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["THREE MONTHS", "TWO TIMES"],
+        "expected_terms_any": ["Probation Period"]
+      },
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["SEVEN DAYS", "SIX MONTHS"],
+        "expected_terms_any": ["removal", "second extension"]
+      }
+    ],
+    "expected_answer_points": ["THREE MONTHS", "TWO TIMES", "SEVEN DAYS", "SIX MONTHS"]
+  },
+  {
+    "id": "multi-04",
+    "category": "multi_evidence",
+    "is_answerable": true,
+    "query": "What equipment must be surrendered during executive study leave and what is the minimum post-training service bond?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["12 months", "surrendered"],
+        "expected_terms_any": ["Laptop", "gross salary"]
+      },
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["minimum three years", "bond"],
+        "expected_terms_any": ["bank guarantee"]
+      }
+    ],
+    "expected_answer_points": ["12 months", "Laptop", "three years", "bond"]
+  },
+  {
+    "id": "multi-05",
+    "category": "multi_evidence",
+    "is_answerable": true,
+    "query": "What are standard office timings and what leave deduction rule applies after three late arrivals in a month?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["9.30 am", "05.30 pm", "30 mins"],
+        "expected_terms_any": ["half day leave", "PUNCTUALITY"]
+      },
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["First CL then EL", "deducted"],
+        "expected_terms_any": ["Casual Leave", "Reporting Manager"]
+      }
+    ],
+    "expected_answer_points": ["9.30 am", "05.30 pm", "half day", "CL", "EL"]
+  },
+  {
+    "id": "multi-06",
+    "category": "multi_evidence",
+    "is_answerable": true,
+    "query": "What complimentary office refreshments are provided versus event-day meals and visiting guest lunches?",
+    "expected_evidence": [
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["tea, coffee and water", "240"],
+        "expected_terms_any": ["own lunch", "unskilled"]
+      },
+      {
+        "filename": "CAM-Employee-Handbook.pdf",
+        "required_terms_all": ["GUEST LUNCH", "Visiting Guest"],
+        "expected_terms_any": ["250", "skilled"]
+      }
+    ],
+    "expected_answer_points": ["tea", "coffee", "240", "250", "guest"]
+  },
+  {
+    "id": "unans-01",
+    "category": "unanswerable",
+    "is_answerable": false,
+    "query": "Does CAM Industrial Services grant stock options or ESOP equity vesting to employees?",
+    "expected_evidence": [],
+    "expected_answer_points": []
+  },
+  {
+    "id": "unans-02",
+    "category": "unanswerable",
+    "is_answerable": false,
+    "query": "What is the monthly home Wi-Fi internet reimbursement allowance for remote workers?",
+    "expected_evidence": [],
+    "expected_answer_points": []
+  },
+  {
+    "id": "unans-03",
+    "category": "unanswerable",
+    "is_answerable": false,
+    "query": "How do employees file cryptocurrency wallet reimbursement expenses?",
+    "expected_evidence": [],
+    "expected_answer_points": []
+  },
+  {
+    "id": "unans-04",
+    "category": "unanswerable",
+    "is_answerable": false,
+    "query": "How many days of paid bereavement leave are provided when adopting a pet?",
+    "expected_evidence": [],
+    "expected_answer_points": []
+  },
+  {
+    "id": "unans-05",
+    "category": "unanswerable",
+    "is_answerable": false,
+    "query": "What dental insurance copay applies to orthodontic braces under CAM health plans?",
+    "expected_evidence": [],
+    "expected_answer_points": []
+  },
+  {
+    "id": "unans-06",
+    "category": "unanswerable",
+    "is_answerable": false,
+    "query": "What is the international relocation package for transferring to the Tokyo branch?",
+    "expected_evidence": [],
+    "expected_answer_points": []
+  }
+]

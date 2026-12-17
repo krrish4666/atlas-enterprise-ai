@@ -27,4 +27,23 @@ async def init_db(engine: AsyncEngine | None = None) -> None:
         # 2. Create tables and declarative indexes
         await conn.run_sync(Base.metadata.create_all)
 
+        # 3. Idempotent schema migration for pre-existing DBs (generated tsvector + GIN)
+        await conn.execute(
+            text(
+                """
+                ALTER TABLE document_chunks
+                ADD COLUMN IF NOT EXISTS search_vector tsvector
+                GENERATED ALWAYS AS (to_tsvector('english', coalesce(content, ''))) STORED;
+                """
+            )
+        )
+        await conn.execute(
+            text(
+                """
+                CREATE INDEX IF NOT EXISTS idx_document_chunks_search_vector_gin
+                ON document_chunks USING gin (search_vector);
+                """
+            )
+        )
+
     logger.info("Database schema initialized successfully.")

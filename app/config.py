@@ -57,8 +57,13 @@ class Settings(BaseSettings):
 
     # ── RAG / Guardrail Thresholds ─────────────────────────────────────────────
     retrieval_top_k: int = 3
+    retrieval_mode: str = "hybrid"  # "hybrid" (pgvector + tsvector RRF) | "dense"
+    hybrid_candidate_pool: int = 20
+    rrf_k: int = 60
+    hybrid_dense_weight: float = 1.0
+    hybrid_fts_weight: float = 0.65
     hitl_confidence_threshold: float = 0.40
-    max_chunk_chars: int = 450
+    max_chunk_chars: int = 800
 
     # ── Demo / API Rate Limiting ───────────────────────────────────────────────
     chat_rate_limit_per_minute: int = 20

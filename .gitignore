@@ -54,3 +54,6 @@ architecture.png
 PRODUCT.md
 AGENTS.md
 
+# Generated evaluation reports (evals/ code & golden dataset stay tracked)
+evals/reports/
+

@@ -714,3 +714,72 @@ def test_delete_chat_session_success_and_not_found() -> None:
         assert missing.status_code == 404
     finally:
         app.dependency_overrides.pop(get_db, None)
+
+
+def test_build_hybrid_retrieval_sql_filters_indexed_and_coalesces_rrf() -> None:
+    """Hybrid CTE SQL filters indexed docs on both legs and uses FULL OUTER JOIN + COALESCE."""
+    from sqlalchemy.dialects import postgresql
+
+    from app.rag.retriever import build_hybrid_retrieval_stmt
+
+    stmt = build_hybrid_retrieval_stmt([0.02] * 768, "GRC policy", top_k=3)
+    sql = str(stmt.compile(dialect=postgresql.dialect())).lower()
+
+    assert "dense_candidates" in sql
+    assert "fts_candidates" in sql
+    assert "full outer join" in sql
+    assert "plainto_tsquery" in sql
+    assert "to_tsquery" in sql
+    assert "ts_rank" in sql
+    assert sql.count("documents.status =") >= 3
+    assert sql.count("coalesce(") >= 3
+
+
+@pytest.mark.asyncio
+async def test_retrieve_similar_chunks_hybrid_and_dense_modes() -> None:
+    """retrieve_similar_chunks preserves cosine score for HITL and forwards query_text from graph."""
+    from app.rag.retriever import retrieve_similar_chunks
+
+    mock_db = AsyncMock()
+    mock_row = MagicMock()
+    mock_row.id = uuid.uuid4()
+    mock_row.document_id = uuid.uuid4()
+    mock_row.filename = "CAM-Employee-Handbook.pdf"
+    mock_row.chunk_index = 48
+    mock_row.content = "Probation period details."
+    mock_row.chunk_metadata = {"page": 17}
+    mock_row.score = 0.3521  # Below HITL threshold; RRF score must not replace cosine score
+    mock_row.rrf_score = 0.032258
+    mock_row.dense_rank = 2
+    mock_row.fts_rank = 1
+
+    mock_res = MagicMock()
+    mock_res.all.return_value = [mock_row]
+    mock_db.execute.return_value = mock_res
+
+    chunks = await retrieve_similar_chunks(
+        db=mock_db,
+        query_vector=[0.01] * 768,
+        top_k=3,
+        query_text="probation extension",
+        mode="hybrid",
+    )
+    assert len(chunks) == 1
+    assert chunks[0].score == 0.3521
+    assert chunks[0].rrf_score == 0.032258
+    assert chunks[0].dense_rank == 2
+    assert chunks[0].fts_rank == 1
+
+    # Verify retrieve_node passes query_text into retrieve_similar_chunks
+    with (
+        patch("app.rag.graph.embedder.embed_query", new_callable=AsyncMock) as mock_embed,
+        patch("app.rag.graph.retrieve_similar_chunks", new_callable=AsyncMock) as mock_ret,
+    ):
+        mock_embed.return_value = [0.01] * 768
+        mock_ret.return_value = chunks
+        out = await retrieve_node(
+            {"sanitized_query": "probation extension"},
+            config={"configurable": {"db": mock_db}},
+        )
+        assert mock_ret.call_args.kwargs["query_text"] == "probation extension"
+        assert out["max_similarity_score"] == 0.3521
